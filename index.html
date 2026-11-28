@@ -133,12 +133,12 @@ body[data-tab="dialogue"].v6detail #v6return{display:block}
 <style id="v11-style">
 #v11lab{max-width:1100px;margin:16px auto;padding:14px;color:var(--text,#e5e7eb);font-family:inherit}#v11lab *{box-sizing:border-box}#v11lab .v11grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}#v11lab .v11card{border:1px solid #8290a344;background:var(--card,#1d2532);border-radius:16px;padding:16px;margin:0 0 14px}#v11lab h2,#v11lab h3{margin:0 0 10px}#v11lab p{line-height:1.65}#v11lab label{display:block;margin:10px 0 4px;font-size:14px}#v11lab input,#v11lab select,#v11lab textarea{width:100%;border:1px solid #8b9aab70;border-radius:9px;padding:10px;background:var(--bg,#111827);color:inherit;font-size:16px}#v11lab textarea{min-height:74px}#v11lab button{border:1px solid #7e91a855;border-radius:9px;padding:10px 13px;background:#235a91;color:white;cursor:pointer;margin:5px 5px 5px 0;font-size:14px}#v11lab button.secondary{background:#344256}#v11lab button:disabled{opacity:.5}#v11lab .v11muted{color:var(--muted,#a9b5c5);font-size:13px}#v11lab .v11results{white-space:pre-wrap;overflow-wrap:anywhere}#v11lab .v11bar{background:#8595a655;border-radius:6px;height:12px;overflow:hidden}#v11lab .v11fill{height:100%;background:#4593df}#v11lab .v11stat{padding:8px 0}#v11lab .v11tag{display:inline-block;padding:5px 9px;border-radius:8px;background:#245c91;color:white}#v11lab .v11hide{display:none}#v11lab .v11split{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:550px){#v11lab{padding:8px}#v11lab .v11split{grid-template-columns:1fr}}
 </style><section id="v10app" aria-label="0120 Dialogue OS Ver.10 Research Edition">
- <div class="v10-head"><div><h2>Dialogue OS <small>10.0</small></h2><p class="v10-muted">Research Edition · かんたん対話と検証をひとつに</p></div><span class="v10-pill">0120’ Cognitive Dialogue</span></div>
+ <div class="v10-head"><div><h2>Dialogue OS <small>11.1</small></h2><p class="v10-muted">Research Edition · 通信診断アップデート</p></div><span class="v10-pill">0120’ Cognitive Dialogue</span></div>
  <div class="v10-shell"><div>
   <div class="v10-card"><div class="v10-row"><div><label for="v10mode">対話方式</label><select id="v10mode"><option value="0120">0120’ 支援</option><option value="baseline">通常AI（比較用）</option></select></div><div><label for="v10transport">動作モード</label><select id="v10transport"><option value="demo">オフラインデモ（模擬応答）</option><option value="remote">AIバックエンド</option></select></div></div>
    <div id="v10stageArea"><p class="v10-muted">現在の支援段階（自動提案。いつでも変更できます）</p><div class="v10-steps" role="group" aria-label="支援段階"><button class="v10-step" data-v10-stage="0" type="button">0 受容</button><button class="v10-step" data-v10-stage="1" type="button">1 構造</button><button class="v10-step" data-v10-stage="2" type="button">2 俯瞰</button><button class="v10-step" data-v10-stage="3" type="button">0’ 統合</button></div><label class="v10-check"><input id="v10auto" type="checkbox" checked>入力文から支援段階を自動提案する</label><p class="v10-muted" id="v10reason">自動提案は語句に基づく簡易推定です。心理状態の診断ではありません。</p></div>
    <div class="v10-chat" id="v10chat" role="log" aria-live="polite"></div><label for="v10input">メッセージ</label><textarea id="v10input" maxlength="4000" placeholder="考えていること、相談したいことを入力してください"></textarea><div class="v10-row"><button class="primary" id="v10send" type="button">送信</button><button id="v10new" type="button">新しい対話</button></div><p class="v10-status" id="v10status" role="status">デモでは外部送信しません。AIを使うには別途バックエンドが必要です。</p>
-   <details id="v10connect"><summary>AI接続設定（必要な場合のみ）</summary><label for="v10endpoint">バックエンドURL（HTTPS）</label><input id="v10endpoint" placeholder="https://your-backend.example" autocomplete="off" inputmode="url"><label class="v10-check"><input id="v10consent" type="checkbox">入力内容が設定先サーバーとAI事業者へ送信されることに同意する</label><p class="v10-muted">APIキーをこの画面やGitHub Pagesに入力しないでください。サーバー側で管理します。</p></details>
+   <details id="v10connect"><summary>AI接続設定（必要な場合のみ）</summary><label for="v10endpoint">バックエンドURL（HTTPS）</label><input id="v10endpoint" placeholder="https://your-backend.example" autocomplete="off" inputmode="url"><label for="v111token">接続トークン（Renderの DIALOGUE_ACCESS_TOKEN と同じ値）</label><input id="v111token" type="password" autocomplete="off" spellcheck="false" placeholder="この画面には保存しません"><p class="v10-muted">トークンはこのタブを閉じると消えます。GitHubに書き込まないでください。</p><button id="v111check" type="button">接続を診断する</button><p class="v10-status" id="v111result" role="status">バックエンドURLを入力して「接続を診断する」を押してください。</p><label class="v10-check"><input id="v10consent" type="checkbox">入力内容が設定先サーバーとAI事業者へ送信されることに同意する</label><p class="v10-muted">APIキーをこの画面やGitHub Pagesに入力しないでください。サーバー側で管理します。</p></details>
   </div>
   <div class="v10-card"><h3>比較実験</h3><p class="v10-muted">同じ入力を、通常AIと0120’支援AIへそれぞれ送信し、結果を比較します。実験は利用者の同意を得て実施してください。</p><label for="v10testInput">比較する質問</label><textarea id="v10testInput" maxlength="3000" placeholder="同じ質問を両方式で比較"></textarea><button id="v10compare" type="button">2方式で比較する</button><p class="v10-status" id="v10compareStatus" role="status"></p><div id="v10compareResults"></div><p class="v10-muted">デモの比較結果は性能の証拠になりません。実AIでも複数の質問・反復・人手評価が必要です。</p></div>
  </div><aside>
@@ -316,7 +316,41 @@ const keywords=[['不安','つらい','悲しい','気持ち','困っ','心配',
 function infer(t){const scores=keywords.map(ks=>ks.reduce((a,k)=>a+(t.includes(k)?1:0),0));const mx=Math.max(...scores);if(!mx)return {stage,reason:'特徴語が少ないため現在の段階を維持',scores};const best=scores.indexOf(mx);return {stage:best,reason:'「'+keywords[best].filter(k=>t.includes(k)).slice(0,3).join('・')+'」を手掛かりに支援方針を提案',scores}}
 function selectStage(s){stage=s;document.querySelectorAll('[data-v10-stage]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v10Stage)===s)))}
 function mode(){return $('v10mode').value}function demo(t,m,s){if(m==='baseline')return '模擬応答：まず目的を確認し、できることを整理してみましょう。\n入力の要点：'+t.slice(0,100);const parts=['まず、どの部分が一番気になっているか教えてください。','目的・事実・課題・選択肢に分けて整理しましょう。','別の説明や反対の見方も検討しましょう。','ここまでをまとめ、無理のない次の一歩を選びましょう。'];return '【0120’ '+ST[s]+'・模擬応答】\n'+parts[s]+'\n入力の要点：'+t.slice(0,100)}
-async function request(text,m,s,hist){const transport=$('v10transport').value;if(transport==='demo')return {reply:demo(text,m,s),model:'local-demo',demo:true};const endpoint=$('v10endpoint').value.trim().replace(/\/$/,'');if(!/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/[^?#]*)?$/i.test(endpoint)&&!/^http:\/\/localhost(?::\d+)?$/i.test(endpoint))throw Error('HTTPSのバックエンドURLを設定してください');if(!$('v10consent').checked)throw Error('外部送信への同意が必要です');const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);try{const res=await fetch(endpoint+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:m,stage:s,messages:[...hist.slice(-16),{role:'user',content:text}]}),signal:controller.signal});const data=await res.json();if(!res.ok)throw Error(data.error||'HTTP '+res.status);if(typeof data.reply!=='string'||!data.reply.trim())throw Error('AI応答が空です');return {reply:data.reply,model:data.model||'unknown',demo:false}}finally{clearTimeout(timer)}}
+async function request(text,m,s,hist){
+ const transport=$('v10transport').value;
+ if(transport==='demo')return {reply:demo(text,m,s),model:'local-demo',demo:true};
+ const endpoint=v111Endpoint();
+ if(!$('v10consent').checked)throw Error('外部送信への同意が必要です');
+ const token=$('v111token').value.trim();
+ if(token.length<24)throw Error('接続トークンを入力してください（24文字以上）');
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),95000);
+ try{
+   let res;
+   try{res=await fetch(endpoint+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json','X-0120-Access-Token':token},body:JSON.stringify({mode:m,stage:s,messages:[...hist.slice(-16),{role:'user',content:text}]}),signal:controller.signal});}
+   catch(e){if(e.name==='AbortError')throw Error('通信が95秒でタイムアウトしました。Renderの起動状態を確認してください');throw Error('通信に到達できません。URLの末尾・CORS・ネットワーク・広告ブロックを確認してください（'+e.message+'）');}
+   const raw=await res.text();let data;try{data=JSON.parse(raw)}catch{throw Error('HTTP '+res.status+'：サーバーがJSON以外を返しました');}
+   if(!res.ok)throw Error('HTTP '+res.status+' '+(data.error||'')+'：'+(data.detail||'サーバー側のエラー')+(data.requestId?'（ID '+data.requestId+'）':''));
+   if(typeof data.reply!=='string'||!data.reply.trim())throw Error('AI応答が空です');
+   return {reply:data.reply,model:data.model||'unknown',demo:false};
+ }finally{clearTimeout(timer)}
+}
+function v111Endpoint(){
+ let s=$('v10endpoint').value.trim().replace(/\/+$/,'');
+ if(!/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(s)&&!/^http:\/\/localhost(?::\d+)?$/i.test(s))throw Error('URLは https://ホスト名 だけを入力してください（/api/chat・/health は不要）');
+ return s;
+}
+$('v111check').addEventListener('click',async()=>{
+ const out=$('v111result');let endpoint;
+ try{endpoint=v111Endpoint()}catch(e){out.textContent=e.message;return;}
+ out.textContent='通信診断中…';const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),80000);
+ try{
+  const res=await fetch(endpoint+'/health',{signal:ctl.signal,cache:'no-store'});
+  const data=await res.json().catch(()=>null);
+  if(!res.ok||!data?.ok){out.textContent='サーバー応答 HTTP '+res.status+'。URLの末尾に余分な文字がないか確認してください。';return;}
+  out.textContent='サーバー接続OK（'+(data.service||'')+'）。AI機能：'+(data.aiEnabled?'設定あり':'停止中')+'。AI送信は認証トークンとAPIキーが必要です。';
+ }catch(e){out.textContent=e.name==='AbortError'?'接続診断タイムアウト。無料サーバーの起動が遅れている可能性があります。':'接続診断失敗：'+e.message+'。CORS設定とURLを確認してください。'}
+ finally{clearTimeout(timer)}
+});
 function render(){const chat=$('v10chat');chat.replaceChildren();if(!current.messages.length){const d=document.createElement('p');d.className='v10-muted';d.textContent='ここに対話が表示されます。';chat.append(d)}for(const m of current.messages){const d=document.createElement('div');d.className='v10-bubble'+(m.role==='user'?' user':'');const sm=document.createElement('small');sm.textContent=m.role==='user'?'あなた':(m.demo?'模擬応答':'AI')+' · '+(m.mode==='0120'?'0120’':'通常');const t=document.createElement('div');t.textContent=m.content;d.append(sm,t);chat.append(d)}chat.scrollTop=chat.scrollHeight;
 const map=$('v10map');map.replaceChildren();for(let i=0;i<4;i++){const div=document.createElement('div');div.className='v10-record';const relevant=current.messages.filter(x=>x.role==='user'&&x.stage===i);div.textContent=['0 受容','1 構造化','2 俯瞰','0’ 統合'][i]+'：'+(relevant.length?relevant.at(-1).content.slice(0,110):'記録なし');map.append(div)}
 $('v10metrics').textContent='対話 '+current.messages.filter(x=>x.role==='user').length+'件 / 遷移ログ '+current.events.length+'件 / 比較 '+current.comparisons.length+'件';const box=$('v10sessions');box.replaceChildren();for(const s of sessions.slice(0,20)){const d=document.createElement('div');d.className='v10-record';const b=document.createElement('button');b.type='button';b.textContent=(s.id===current.id?'● ':'')+new Date(s.created).toLocaleDateString('ja-JP')+' · '+(s.messages.find(m=>m.role==='user')?.content.slice(0,24)||'新しい対話');b.addEventListener('click',()=>{current=s;render()});d.append(b);box.append(d)}}
